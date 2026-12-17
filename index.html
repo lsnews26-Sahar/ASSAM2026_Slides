@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>ASSAM 2026 | Eng. Sahar Zaki - Light Space News</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+  :root {
+    --primary-dark: #0A2540;
+    --primary-mid: #103A63;
+    --accent-sky: #0099E5;
+    --accent-teal: #00A896;
+    --accent-gold: #F4B400;
+    --bg-light: #F4F8FB;
+    --card-bg: #FFFFFF;
+    --text-dark: #0A2540;
+    --text-muted: #4A6572;
+    --border-color: #D6E4F0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Cairo', 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding-bottom: 56px;
+  }
+
+  body[dir="ltr"] {
+    font-family: 'Inter', 'Cairo', sans-serif;
+  }
+
+  /* Sticky Header */
+  header.sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-mid) 100%);
+    color: #FFFFFF;
+    padding: 12px 16px;
+    box-shadow: 0 4px 16px rgba(10, 37, 64, 0.25);
+    border-bottom: 3px solid var(--accent-sky);
+    text-align: center;
+  }
+
+  .author-block {
+    margin-bottom: 10px;
+  }
+
+  .author-name {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.4;
+  }
+
+  .author-role {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #7DD3FC;
+    line-height: 1.4;
+  }
+
+  .middle-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 8px 0;
+    flex-wrap: wrap;
+  }
+
+  .platform-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    padding: 2px;
+    border: 2px solid var(--accent-sky);
+    box-shadow: 0 2px 8px rgba(0, 153, 229, 0.4);
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .lang-switcher {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 4px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: #E2E8F0;
+    padding: 6px 14px;
+    border-radius: 24px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+  }
+
+  .lang-btn.active {
+    background: var(--accent-sky);
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(0, 153, 229, 0.45);
+  }
+
+  .conference-sub {
+    font-size: 0.82rem;
+    color: #E0F2FE;
+    margin-top: 6px;
+    line-height: 1.45;
+    font-weight: 600;
+  }
+
+  /* Main Container */
+  main.viewer-container {
+    flex: 1;
+    max-width: 960px;
+    width: 100%;
+    margin: 14px auto;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Top Action Bar */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card-bg);
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 6px rgba(10, 37, 64, 0.05);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .portal-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--primary-dark);
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: #E0F2FE;
+    padding: 5px 12px;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+
+  .portal-link:hover {
+    background: #BAE6FD;
+  }
+
+  .slide-counter {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--accent-sky);
+    background: #F0F9FF;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid #BAE6FD;
+  }
+
+  .pdf-download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: #FFFFFF;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: var(--accent-teal);
+    padding: 5px 12px;
+    border-radius: 8px;
+    transition: opacity 0.2s;
+  }
+
+  .pdf-download-btn:hover {
+    opacity: 0.9;
+  }
+
+  /* Slide Display Box */
+  .slide-stage {
+    position: relative;
+    background: #FFFFFF;
+    border-radius: 14px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 6px 20px rgba(10, 37, 64, 0.08);
+    overflow: hidden;
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-in;
+  }
+
+  canvas#pdf-canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .zoom-hint {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(10, 37, 64, 0.78);
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    pointer-events: none;
+  }
+
+  .status-msg {
+    padding: 32px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  /* Navigation Controls */
+  .nav-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-btn {
+    flex: 1;
+    max-width: 180px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary-dark);
+    color: #FFFFFF;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .nav-btn:hover:not(:disabled) {
+    background: var(--accent-sky);
+  }
+
+  .nav-btn:disabled {
+    background: #CBD5E1;
+    color: #64748B;
+    cursor: not-allowed;
+  }
+
+  /* Slide Number Pills */
+  .slide-pills {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 6px 2px;
+    scrollbar-width: thin;
+    justify-content: flex-start;
+  }
+
+  .pill-btn {
+    min-width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: #FFFFFF;
+    color: var(--primary-dark);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .pill-btn.active {
+    background: var(--accent-sky);
+    color: #FFFFFF;
+    border-color: var(--accent-sky);
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(0, 153, 229, 0.35);
+  }
+
+  .pill-btn.discussion-pill {
+    border-color: var(--accent-gold);
+    background: #FFFBEB;
+    color: #92400E;
+  }
+
+  .pill-btn.discussion-pill.active {
+    background: var(--accent-gold);
+    color: #0A2540;
+  }
+
+  /* Fullscreen Modal */
+  .fullscreen-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(10, 25, 47, 0.95);
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    overflow: auto;
+  }
+
+  .fullscreen-modal.open {
+    display: flex;
+  }
+
+  .fullscreen-modal img {
+    max-width: 100%;
+    max-height: 92vh;
+    border-radius: 8px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+  }
+
+  .close-modal {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    background: var(--accent-sky);
+    color: #FFFFFF;
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    z-index: 2001;
+  }
+
+  /* Sticky Footer */
+  footer.sticky-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: var(--primary-dark);
+    color: #E0F2FE;
+    text-align: center;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    border-top: 2px solid var(--accent-teal);
+    box-shadow: 0 -3px 12px rgba(10, 37, 64, 0.2);
+  }
+</style>
+</head>
+<body dir="rtl">
+
+<header class="sticky-header">
+  <div class="author-block">
+    <div class="author-name" id="t-author">إعداد / مهندسة سحر زكي</div>
+    <div class="author-role" id="t-role">رئيس تحرير منصة Light Space News</div>
+  </div>
+
+  <div class="middle-controls">
+    <svg class="platform-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Light Space News Logo">
+      <defs>
+        <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#0A2540"/>
+          <stop offset="100%" stop-color="#0099E5"/>
+        </linearGradient>
+        <radialGradient id="globeGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#38BDF8"/>
+          <stop offset="100%" stop-color="#0284C7"/>
+        </radialGradient>
+      </defs>
+      <circle cx="60" cy="60" r="57" fill="#FFFFFF" stroke="#0099E5" stroke-width="4"/>
+      <path d="M 8 62 A 52 52 0 0 1 112 62 Z" fill="url(#skyGrad)"/>
+      <circle cx="60" cy="64" r="24" fill="url(#globeGrad)"/>
+      <path d="M 42 58 Q 60 44 78 58 M 38 66 Q 60 54 82 66 M 60 40 L 60 88" stroke="#E0F2FE" stroke-width="1.5" fill="none" opacity="0.8"/>
+      <!-- Satellite -->
+      <rect x="52" y="18" width="16" height="8" rx="2" fill="#FFFFFF"/>
+      <rect x="38" y="19" width="12" height="6" fill="#38BDF8"/>
+      <rect x="70" y="19" width="12" height="6" fill="#38BDF8"/>
+      <!-- Laser Beams -->
+      <line x1="60" y1="26" x2="60" y2="48" stroke="#7DD3FC" stroke-width="2.5"/>
+      <line x1="56" y1="26" x2="32" y2="46" stroke="#7DD3FC" stroke-width="1.5"/>
+      <line x1="64" y1="26" x2="88" y2="46" stroke="#7DD3FC" stroke-width="1.5"/>
+      <!-- Text Banner -->
+      <rect x="10" y="64" width="100" height="24" rx="4" fill="#FFFFFF"/>
+      <text x="60" y="77" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#0A2540" text-anchor="middle">LIGHT <tspan fill="#0099E5">SPACE</tspan></text>
+      <text x="60" y="86" font-family="Inter, sans-serif" font-size="7" font-weight="700" fill="#0A2540" text-anchor="middle" letter-spacing="2">NEWS</text>
+      <!-- 4 Domain Dots -->
+      <circle cx="36" cy="98" r="5.5" fill="#00A896"/>
+      <circle cx="52" cy="98" r="5.5" fill="#0A2540"/>
+      <circle cx="68" cy="98" r="5.5" fill="#0099E5"/>
+      <circle cx="84" cy="98" r="5.5" fill="#0284C7"/>
+    </svg>
+
+    <div class="lang-switcher" role="group" aria-label="Language Switcher">
+      <button class="lang-btn active" onclick="setLanguage('ar')" id="btn-ar">العربية</button>
+      <button class="lang-btn" onclick="setLanguage('tr')" id="btn-tr">Türkçe</button>
+      <button class="lang-btn" onclick="setLanguage('en')" id="btn-en">English</button>
+    </div>
+  </div>
+
+  <div class="conference-sub" id="t-conf">
+    مشاركة في المؤتمر العاشر لمركز المدافعين عن العدالة للدراسات الاستراتيجية ASSAM 2026
+  </div>
+</header>
+
+<main class="viewer-container">
+  <div class="top-bar">
+    <a href="https://lsnews26-sahar.github.io/Light-Space-News-/" target="_blank" class="portal-link" id="t-portal">
+      🌐 بوابة Light Space News
+    </a>
+    <div class="slide-counter" id="slide-counter">شريحة 1 / 14</div>
+    <a href="ar.pdf" download class="pdf-download-btn" id="pdf-download">
+      ⬇ تحميل PDF
+    </a>
+  </div>
+
+  <div class="slide-stage" id="slide-stage" onclick="openFullscreen()">
+    <div class="status-msg" id="status-msg">جاري تحميل الشرائح...</div>
+    <canvas id="pdf-canvas" style="display:none;"></canvas>
+    <div class="zoom-hint" id="t-zoom">🔍 اضغط للتكبير</div>
+  </div>
+
+  <div class="nav-controls">
+    <button class="nav-btn" id="prev-btn" onclick="changeSlide(-1)">◀ الشريحة السابقة</button>
+    <button class="nav-btn" id="next-btn" onclick="changeSlide(1)">الشريحة التالية ▶</button>
+  </div>
+
+  <div class="slide-pills" id="slide-pills"></div>
+</main>
+
+<div class="fullscreen-modal" id="fullscreen-modal" onclick="closeFullscreen()">
+  <button class="close-modal" onclick="closeFullscreen()">✕</button>
+  <img id="fullscreen-img" src="" alt="Slide Fullscreen">
+</div>
+
+<footer class="sticky-footer" id="t-footer">
+  مركز المدافعين عن العدالة للدراسات الاستراتيجية ASSAM_2026
+</footer>
+
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  const translations = {
+    ar: {
+      dir: 'rtl',
+      author: 'إعداد / مهندسة سحر زكي',
+      role: 'رئيس تحرير منصة Light Space News',
+      conf: 'مشاركة في المؤتمر العاشر لمركز المدافعين عن العدالة للدراسات الاستراتيجية ASSAM 2026',
+      portal: '🌐 بوابة Light Space News',
+      download: '⬇ تحميل PDF',
+      zoom: '🔍 اضغط للتكبير',
+      prev: '◀ الشريحة السابقة',
+      next: 'الشريحة التالية ▶',
+      counter: (curr, total) => `شريحة ${curr} / ${total}`,
+      loading: 'جاري تحميل الشرائح...',
+      error: 'يرجى التأكد من رفع ملف ar.pdf في نفس المستودع لعرض الشرائح.',
+      footer: 'مركز المدافعين عن العدالة للدراسات الاستراتيجية ASSAM_2026',
+      pdfFile: 'ar.pdf'
+    },
+    tr: {
+      dir: 'ltr',
+      author: 'Hazırlayan: Müh. Sahar Zaki',
+      role: 'Light Space News Platformu Genel Yayın Yönetmeni',
+      conf: '10. Uluslararası Adaleti Savunanlar Stratejik Araştırmalar Merkezi Kongresi (ASSAM 2026) Katılımı',
+      portal: '🌐 Light Space News Portalı',
+      download: '⬇ PDF İndir',
+      zoom: '🔍 Büyütmek için dokunun',
+      prev: '◀ Önceki Slayt',
+      next: 'Sonraki Slayt ▶',
+      counter: (curr, total) => `Slayt ${curr} / ${total}`,
+      loading: 'Slaytlar yükleniyor...',
+      error: 'Slaytları görüntülemek için lütfen tr.pdf dosyasını aynı depoya yükleyin.',
+      footer: 'Adaleti Savunanlar Stratejik Araştırmalar Merkezi ASSAM_2026',
+      pdfFile: 'tr.pdf'
+    },
+    en: {
+      dir: 'ltr',
+      author: 'Prepared by: Eng. Sahar Zaki',
+      role: 'Editor-in-Chief of Light Space News Platform',
+      conf: 'Participation in the 10th International ASSAM Islamic Union Congress (ASSAM 2026)',
+      portal: '🌐 Light Space News Portal',
+      download: '⬇ Download PDF',
+      zoom: '🔍 Tap to Zoom',
+      prev: '◀ Previous Slide',
+      next: 'Next Slide ▶',
+      counter: (curr, total) => `Slide ${curr} / ${total}`,
+      loading: 'Loading slides...',
+      error: 'Please ensure en.pdf is uploaded in the same repository to view slides.',
+      footer: 'Association of Justice Defenders Strategic Studies Center ASSAM_2026',
+      pdfFile: 'en.pdf'
+    }
+  };
+
+  let currentLang = 'ar';
+  let pdfDoc = null;
+  let currentPage = 1;
+  let totalPages = 14;
+  let renderTask = null;
+
+  const canvas = document.getElementById('pdf-canvas');
+  const ctx = canvas.getContext('2d');
+  const statusMsg = document.getElementById('status-msg');
+
+  function setLanguage(lang) {
+    currentLang = lang;
+    const t = translations[lang];
+    document.documentElement.lang = lang;
+    document.body.dir = t.dir;
+
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(`btn-${lang}`).classList.add('active');
+
+    document.getElementById('t-author').textContent = t.author;
+    document.getElementById('t-role').textContent = t.role;
+    document.getElementById('t-conf').textContent = t.conf;
+    document.getElementById('t-portal').textContent = t.portal;
+    document.getElementById('pdf-download').textContent = t.download;
+    document.getElementById('pdf-download').href = t.pdfFile;
+    document.getElementById('t-zoom').textContent = t.zoom;
+    document.getElementById('prev-btn').textContent = t.prev;
+    document.getElementById('next-btn').textContent = t.next;
+    document.getElementById('t-footer').textContent = t.footer;
+
+    loadPdf(t.pdfFile);
+  }
+
+  function loadPdf(url) {
+    const t = translations[currentLang];
+    statusMsg.style.display = 'block';
+    statusMsg.textContent = t.loading;
+    canvas.style.display = 'none';
+
+    pdfjsLib.getDocument(url).promise.then(doc => {
+      pdfDoc = doc;
+      totalPages = doc.numPages;
+      if (currentPage > totalPages) currentPage = 1;
+      buildPills();
+      renderPage(currentPage);
+    }).catch(() => {
+      statusMsg.style.display = 'block';
+      statusMsg.textContent = t.error;
+      canvas.style.display = 'none';
+      buildPills();
+    });
+  }
+
+  function renderPage(num) {
+    if (!pdfDoc) return;
+    currentPage = num;
+    updateUI();
+
+    pdfDoc.getPage(num).then(page => {
+      const viewport = page.getViewport({ scale: 2.0 });
+      canvas.height = viewport.height;
+      canvas.width = viewport.width;
+
+      if (renderTask) {
+        renderTask.cancel();
+      }
+
+      renderTask = page.render({
+        canvasContext: ctx,
+        viewport: viewport
+      });
+
+      renderTask.promise.then(() => {
+        statusMsg.style.display = 'none';
+        canvas.style.display = 'block';
+      }).catch(() => {});
+    });
+  }
+
+  function changeSlide(delta) {
+    const next = currentPage + delta;
+    if (next >= 1 && next <= totalPages) {
+      renderPage(next);
+    }
+  }
+
+  function buildPills() {
+    const container = document.getElementById('slide-pills');
+    container.innerHTML = '';
+    for (let i = 1; i <= totalPages; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'pill-btn' + (i === currentPage ? ' active' : '') + (i === 13 ? ' discussion-pill' : '');
+      btn.textContent = i;
+      btn.onclick = () => renderPage(i);
+      container.appendChild(btn);
+    }
+  }
+
+  function updateUI() {
+    const t = translations[currentLang];
+    document.getElementById('slide-counter').textContent = t.counter(currentPage, totalPages);
+    document.getElementById('prev-btn').disabled = currentPage <= 1;
+    document.getElementById('next-btn').disabled = currentPage >= totalPages;
+
+    const pills = document.querySelectorAll('.pill-btn');
+    pills.forEach((pill, idx) => {
+      pill.classList.toggle('active', idx + 1 === currentPage);
+    });
+  }
+
+  function openFullscreen() {
+    if (canvas.style.display === 'none') return;
+    const modal = document.getElementById('fullscreen-modal');
+    const img = document.getElementById('fullscreen-img');
+    img.src = canvas.toDataURL('image/png');
+    modal.classList.add('open');
+  }
+
+  function closeFullscreen() {
+    document.getElementById('fullscreen-modal').classList.remove('open');
+  }
+
+  // Initialize on load
+  window.addEventListener('DOMContentLoaded', () => {
+    setLanguage('ar');
+  });
+</script>
+</body>
+</html>
